@@ -1,8 +1,4 @@
-import type { H3Event } from "nitro/h3";
-import type { DesktopRequestContext } from "@/lib/server/interface";
-
-export function desktopContext(event: H3Event): DesktopRequestContext {
-  const context = event.context.desktop as DesktopRequestContext | undefined;
-  if (!context) throw new Error("Missing desktop request context");
-  return context;
-}
+import type { Context } from "hono";
+import type { DesktopRequestContext } from "@/modules/utils/interface";
+export interface DesktopBinding { Bindings: { desktop: DesktopRequestContext } }
+export function desktopContext(context: Context<DesktopBinding>) { return context.env.desktop; }

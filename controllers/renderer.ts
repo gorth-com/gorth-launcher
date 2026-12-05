@@ -1,30 +1,20 @@
-import { readFile, stat } from "node:fs/promises";
+import { readFile, realpath, stat } from "node:fs/promises";
 import path from "node:path";
-import { serveStatic, type H3Event } from "nitro/h3";
-import { desktopContext } from "@/lib/server/context";
-
-export async function actGetRendererAsset(event: H3Event) {
-  const { development, rendererDirectory } = desktopContext(event);
-  if (development || !rendererDirectory)
-    return new Response("Not Found", { status: 404 });
-  const root = path.resolve(rendererDirectory);
-  const filename = (id: string) => {
-    const resolved = path.resolve(root, "." + id);
-    return resolved.startsWith(root + path.sep) ? resolved : undefined;
-  };
-  return serveStatic(event, {
-    getMeta: async (id) => {
-      const file = filename(id);
-      if (!file) return;
-      const info = await stat(file).catch(() => null);
-      return info?.isFile()
-        ? { size: info.size, mtime: info.mtime }
-        : undefined;
-    },
-    getContents: async (id) => {
-      const file = filename(id);
-      if (!file) return;
-      return readFile(file);
-    },
-  });
+import { getMimeType } from "hono/utils/mime";
+import type { Context } from "hono";
+import { desktopContext, type DesktopBinding } from "@/lib/server/context";
+export async function actGetRendererAsset(context: Context<DesktopBinding>) {
+ const { development, rendererDirectory } = desktopContext(context);
+ if (development || !rendererDirectory) return context.text("Not Found", 404);
+ const root = await realpath(rendererDirectory);
+ let pathname: string;
+ try { pathname = decodeURIComponent(new URL(context.req.url).pathname); }
+ catch { return context.text("Bad path", 400); }
+ const filename = await realpath(path.resolve(root, "." + pathname)).catch(() => null);
+ if (!filename || !filename.startsWith(root + path.sep)) return context.text("Not Found", 404);
+ const info = await stat(filename);
+ if (!info.isFile()) return context.text("Not Found", 404);
+ return new Response(context.req.method === "HEAD" ? null : await readFile(filename), {
+  headers: { "Content-Type": getMimeType(filename) ?? "application/octet-stream", "Content-Length": String(info.size) },
+ });
 }

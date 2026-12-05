@@ -4,7 +4,7 @@ import { createServer } from "node:http";
 import { app, session, BrowserWindow } from "electron";
 import { initializeNetworkProxy } from "@/main/services/proxy";
 import { desktopFetch } from "@/lib/http/transport";
-import { fetcher } from "@/utils/fetcher";
+import { callResponse } from "@gorth-com/primitive/utils/caller";
 const directory = process.argv.at(-1)!;
 if (
   !path.isAbsolute(directory) ||
@@ -71,11 +71,12 @@ void (async () => {
       await desktopFetch("http://proxy-test.invalid/")
     ).text();
     result.axios = (
-      await fetcher<string>({
+      await callResponse({
+        customFetchImpl: desktopFetch,
         method: "GET",
         url: "http://proxy-test.invalid/axios",
       })
-    ).data;
+    ).text();
     result.local = await (
       await desktopFetch("http://127.0.0.1:" + targetAddress.port)
     ).text();
@@ -88,7 +89,8 @@ void (async () => {
       await future.fetch("http://proxy-test.invalid/future")
     ).text();
     const before = requests.length;
-    await fetcher({
+    await callResponse({
+      customFetchImpl: desktopFetch,
       method: "GET",
       url: "http://proxy-test.invalid/redirect",
       redirect: "error",

@@ -6,7 +6,7 @@ import { eq } from "drizzle-orm";
 import { userProfileTable } from "@/database/schema";
 import { userProfileMigration } from "@/database/migrations/user-profile";
 import { migrateSingularTables } from "@/database/migrations/singular-table";
-import type { UserProfileIdentity } from "@/lib/server/interface";
+import type { UserProfileIdentity } from "@/modules/utils/interface";
 
 function profileDatabase(filename: string) {
   const client = new DatabaseSync(filename);

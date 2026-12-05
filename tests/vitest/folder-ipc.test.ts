@@ -2,7 +2,7 @@ import { mkdtemp, mkdir, realpath, rm } from "node:fs/promises";
 import path from "node:path";
 import os from "node:os";
 import { beforeEach, afterEach, expect, it, vi } from "vitest";
-import type { FolderSnapshot } from "@/utils/folder-interface";
+import type { FolderSnapshot } from "@/modules/utils/interface";
 const fixture = vi.hoisted(() => ({
   data: "",
   downloads: "",

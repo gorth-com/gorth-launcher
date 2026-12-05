@@ -51,7 +51,7 @@ app
     assert.equal(
       (
         await request("/user/profile", {
-          "x-gorth-desktop-session": context.capability,
+          "Authorization": `Bearer ${context.capability}`,
         })
       ).status,
       401,

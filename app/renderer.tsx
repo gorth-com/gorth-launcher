@@ -9,7 +9,6 @@ import { ToasterProvider } from "@/providers/toaster";
 import { LauncherRouter } from "@/providers/router";
 import { AuthProvider } from "@/providers/auth";
 import "@/styles/globals.css";
-import "@/lib/http/renderer";
 const root = document.getElementById("root");
 if (!root) throw new Error("Missing root element");
 createRoot(root).render(

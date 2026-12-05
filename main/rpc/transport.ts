@@ -1,7 +1,7 @@
 import { createDesktopRpcHandler } from "@gorth-com/structure/modules/desktop";
 import { fetchRequestHandler } from "@trpc/server/adapters/fetch";
 import type { AnyRouter } from "@trpc/server";
-import type { RpcResponse } from "@/lib/rpc/interface";
+import type { RpcResponse } from "@/modules/utils/interface";
 
 // IPC sender/mainFrame authorization stays in the app's main/ipc/rpc handler.
 export async function handleRpcRequest<TContext>(

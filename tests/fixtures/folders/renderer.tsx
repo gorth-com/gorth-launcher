@@ -5,7 +5,7 @@ import {
 } from "@gorth-com/primitive/cores/tanstack/query";
 import { FoldersCard } from "@/components/element/folders-card";
 import { ToasterProvider } from "@/providers/toaster";
-import type { FolderSnapshot } from "@/utils/folder-interface";
+import type { FolderSnapshot } from "@/modules/utils/interface";
 import "@/styles/globals.css";
 const calls: string[] = [];
 let state: FolderSnapshot = {

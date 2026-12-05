@@ -21,11 +21,8 @@ import { PageHeading } from "@/components/heading";
 import { gamePhaseLabels } from "@/utils/constant";
 import type { useGame } from "@/hooks/use-game";
 import type { Instance } from "@/utils/interface";
-import {
-  formatNumber,
-  formatRemainingTime,
-  formatTransferRate,
-} from "@/utils/formatter";
+import { formatNumber } from "@/modules/utils/formatter";
+import { formatRemainingTime, formatTransferRate } from "@/utils/formatter";
 
 export function DownloadsPage({
   game,

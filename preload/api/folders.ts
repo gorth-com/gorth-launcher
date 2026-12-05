@@ -1,5 +1,5 @@
 import { ipcRenderer } from "electron";
-import type { FolderSnapshot } from "@/utils/folder-interface";
+import type { FolderSnapshot } from "@/modules/utils/interface";
 export const foldersApi = {
   list: (): Promise<FolderSnapshot> => ipcRenderer.invoke("folders:list"),
   choose: (id: string): Promise<FolderSnapshot | null> =>

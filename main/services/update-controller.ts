@@ -1,5 +1,5 @@
 import type { AutoUpdater } from "electron";
-import type { UpdateState } from "@/lib/update/interface";
+import type { UpdateState } from "@/modules/utils/interface";
 import {
   isNewerRelease,
   parseRelease,

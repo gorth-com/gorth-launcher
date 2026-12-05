@@ -2,10 +2,7 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { receiveAuthCallback } from "@/services/auth-callback";
 import { rawGetUserProfile } from "@/models/user-profile";
-import type {
-  DesktopRequestContext,
-  DesktopServerOptions,
-} from "@/lib/server/interface";
+import type { DesktopRequestContext, DesktopServerOptions } from "@/modules/utils/interface";
 
 interface BackendModule {
   fetch: (

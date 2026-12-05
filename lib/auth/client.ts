@@ -1,12 +1,12 @@
 "use client";
 
-import axios from "@gorth-com/structure/cores/axios";
 import { createAuthRetry } from "@gorth-com/structure/modules/auth/client";
 
 const retry = createAuthRetry({
   refresh: refreshAuthentication,
   getStatus: (error) =>
-    axios.isAxiosError(error) ? error.response?.status : undefined,
+    error && typeof error === "object" && "status" in error && typeof error.status === "number"
+      ? error.status : undefined,
 });
 
 export function resetCallerAuthentication() {

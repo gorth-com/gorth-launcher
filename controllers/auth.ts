@@ -1,7 +1,8 @@
-import type { H3Event } from "nitro/h3";
+import type { Context } from "hono";
+import type { DesktopBinding } from "@/lib/server/context";
 import { desktopContext } from "@/lib/server/context";
 
-export function actReceiveAuthCallback(event: H3Event) {
+export function actReceiveAuthCallback(event: Context<DesktopBinding>) {
   const accepted = desktopContext(event).receiveAuthCallback(event.req.url);
   return new Response(
     accepted

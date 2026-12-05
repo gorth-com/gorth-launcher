@@ -2,9 +2,11 @@ import { beforeEach, expect, it, vi } from "vitest";
 import { loaderCatalog } from "@/utils/constant";
 import { querySchema } from "@/lib/content/schema";
 import { searchContent, contentVersions } from "@/lib/content/providers";
-import { fetcher } from "@/utils/fetcher";
+const fetcher = vi.hoisted(() => vi.fn());
 
-vi.mock("@/utils/fetcher", () => ({ fetcher: vi.fn() }));
+vi.mock("@gorth-com/primitive/utils/caller", () => ({
+  callResponse: async (...args: unknown[]) => Response.json((await fetcher(...args)).data),
+}));
 vi.mock("@/utils/environment", () => ({ curseforgeApiKey: "test-key" }));
 beforeEach(() => vi.mocked(fetcher).mockReset());
 

@@ -12,7 +12,7 @@ import {
   CardTitle,
   CardDescription,
 } from "@gorth-com/primitive/default/card";
-import { formatDate, formatInitials, formatNumber } from "@/utils/formatter";
+import { formatDate, formatInitials, formatNumber } from "@/modules/utils/formatter";
 import type { ContentProject, ContentQuery } from "@/lib/content/interface";
 import type { ReactNode } from "react";
 

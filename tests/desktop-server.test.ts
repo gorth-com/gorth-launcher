@@ -94,7 +94,7 @@ test("Nitro rejects foreign hosts, cross-origin/profile access and expired callb
   assert.equal(
     (
       await request("/user/profile", {
-        "x-gorth-desktop-session": "test-capability",
+        "Authorization": "Bearer test-capability",
         origin: "https://evil.test",
       })
     ).status,
@@ -103,7 +103,7 @@ test("Nitro rejects foreign hosts, cross-origin/profile access and expired callb
   assert.equal(
     (
       await request("/user/profile", {
-        "x-gorth-desktop-session": "test-capability",
+        "Authorization": "Bearer test-capability",
       })
     ).status,
     401,

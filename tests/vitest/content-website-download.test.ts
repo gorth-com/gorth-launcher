@@ -66,8 +66,10 @@ import {
   downloadWebsiteFile,
 } from "@/main/services/content-download";
 import { resolveContentFile } from "@/lib/content/providers";
-import { fetcher } from "@/utils/fetcher";
-vi.mock("@/utils/fetcher", () => ({ fetcher: vi.fn() }));
+const fetcher = vi.hoisted(() => vi.fn());
+vi.mock("@gorth-com/primitive/utils/caller", () => ({
+  callResponse: async (...args: unknown[]) => Response.json((await fetcher(...args)).data),
+}));
 vi.mock("@/utils/environment", () => ({ curseforgeApiKey: "test-key" }));
 
 const file = {

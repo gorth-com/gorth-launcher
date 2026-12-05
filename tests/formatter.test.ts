@@ -1,12 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import {
-  formatDate,
-  formatDateTime,
-  formatFileSize,
-  formatInitials,
-  formatNumber,
-} from "@/utils/formatter";
+import { formatDate, formatFileSize, formatInitials, formatNumber } from "@/modules/utils/formatter";
+import { formatDateTime } from "@/utils/formatter";
 
 test("file sizes retain adaptive units, precision and invalid-value handling", () => {
   for (const value of [NaN, Infinity, -Infinity, -1, 0])

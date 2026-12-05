@@ -18,7 +18,7 @@ function request(path: string, options: RequestInit = {}) {
   if (!headers.has("host")) headers.set("host", new URL(origin).host);
   return routes.fetch(new Request(origin + path, { ...options, headers }));
 }
-describe("Nitro filesystem backend preserves desktop security policies", () => {
+describe("Hono backend preserves desktop security policies", () => {
   it("serves health without authentication or response caching and rejects foreign hosts", async () => {
     const response = await request("/health");
     expect(response.status).toBe(200);
@@ -36,7 +36,7 @@ describe("Nitro filesystem backend preserves desktop security policies", () => {
       (
         await request("/user/profile", {
           headers: {
-            "x-gorth-desktop-session": capability,
+            "Authorization": `Bearer ${capability}`,
             origin: "https://foreign.example",
           },
         })
@@ -45,7 +45,7 @@ describe("Nitro filesystem backend preserves desktop security policies", () => {
     expect(
       (
         await request("/user/profile", {
-          headers: { "x-gorth-desktop-session": capability },
+          headers: { "Authorization": `Bearer ${capability}` },
         })
       ).status,
     ).toBe(401);

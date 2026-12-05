@@ -4,8 +4,8 @@ import {
   curseforgePaths,
 } from "@/utils/constant";
 import { z } from "@gorth-com/structure/cores/zod";
-import { fetcher } from "@/utils/fetcher";
-import axios from "@gorth-com/structure/cores/axios";
+import { callResponse } from "@gorth-com/primitive/utils/caller";
+import { desktopFetch } from "@/lib/http/transport";
 import { projectWebsite } from "./website";
 import { curseforgeApiKey } from "@/utils/environment";
 import type {
@@ -32,8 +32,8 @@ export async function providerJson<T>(
     throw new Error(
       "CurseForge cần CURSEFORGE_API_KEY trong môi trường main process. Xem .env.example và khởi động lại launcher.",
     );
-  try {
-    const result = await fetcher<T>({
+    const result = await callResponse({
+      customFetchImpl: desktopFetch,
       method: body === undefined ? "GET" : "POST",
       body,
       url:
@@ -48,18 +48,12 @@ export async function providerJson<T>(
         ...(provider === "curseforge" ? { "x-api-key": curseforgeApiKey } : {}),
       },
     });
-    return result.data;
-  } catch (error) {
-    if (!axios.isAxiosError(error) || !error.response) throw error;
-    throw new Error(
-      provider +
-        " HTTP " +
-        error.response.status +
-        (error.response.status === 429
-          ? ": quá nhiều yêu cầu, hãy thử lại sau."
-          : ": không lấy được dữ liệu."),
-    );
-  }
+    if (!result.ok) {
+      await result.body?.cancel();
+      throw new Error(provider + " HTTP " + result.status + (result.status === 429
+        ? ": quá nhiều yêu cầu, hãy thử lại sau." : ": không lấy được dữ liệu."));
+    }
+    return await result.json() as T;
 }
 const mrVersion = z.object({
   id: z.string(),

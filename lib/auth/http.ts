@@ -1,5 +1,5 @@
-import { fetcher } from "@/utils/fetcher";
-import type { Method } from "@gorth-com/structure/cores/axios";
+import { callResponse } from "@gorth-com/primitive/utils/caller";
+import { desktopFetch } from "@/lib/http/transport";
 
 export class AuthHttpError extends Error {
   constructor(
@@ -14,15 +14,14 @@ export async function requestJson(
   options: RequestInit = {},
   signal?: AbortSignal,
 ): Promise<Record<string, unknown>> {
-  const response = await fetcher<string>({
+  const response = await callResponse({
+    customFetchImpl: desktopFetch,
     url,
-    method: (options.method ?? "GET") as Method,
+    method: options.method ?? "GET",
     body: options.body,
     redirect: "error",
     signal: signal ?? options.signal ?? undefined,
     timeout: 20_000,
-    responseType: "text",
-    validateStatus: () => true,
     headers: {
       Accept: "application/json",
       ...Object.fromEntries(new Headers(options.headers)),
@@ -30,7 +29,7 @@ export async function requestJson(
   });
   let data: Record<string, unknown> | null = null;
   try {
-    data = JSON.parse(response.data);
+    data = JSON.parse(await response.text());
   } catch {
     // Keep OAuth error handling stable even when upstream returns HTML.
   }

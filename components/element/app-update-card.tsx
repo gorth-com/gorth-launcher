@@ -7,7 +7,7 @@ import {
   CardTitle,
   CardContent,
 } from "@gorth-com/primitive/default/card";
-import type { UpdateState } from "@/lib/update/interface";
+import type { UpdateState } from "@/modules/utils/interface";
 export function AppUpdateCard() {
   const [state, setState] = useState<UpdateState>();
   const [error, setError] = useState("");

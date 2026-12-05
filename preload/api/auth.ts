@@ -1,5 +1,5 @@
 import { ipcRenderer } from "electron";
-import type { UserProfileCache } from "@/lib/server/interface";
+import type { UserProfileCache } from "@/modules/utils/interface";
 import type { AuthViewBounds, AuthViewState } from "@/lib/auth/view-types";
 import type { AuthCommand, AuthResult, AuthSnapshot } from "@/utils/interface";
 export const authApi = {

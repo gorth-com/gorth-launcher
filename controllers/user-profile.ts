@@ -1,7 +1,8 @@
-import type { H3Event } from "nitro/h3";
+import type { Context } from "hono";
+import type { DesktopBinding } from "@/lib/server/context";
 import { desktopContext } from "@/lib/server/context";
 
-export function actGetUserProfile(event: H3Event) {
+export function actGetUserProfile(event: Context<DesktopBinding>) {
   const desktop = desktopContext(event);
   const identityId = desktop.getIdentityId();
   if (!identityId)

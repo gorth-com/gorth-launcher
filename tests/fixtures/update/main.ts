@@ -1,7 +1,7 @@
 import path from "node:path";
 import { app, BrowserWindow, ipcMain } from "electron";
 import { setTimeout as delay } from "node:timers/promises";
-import type { UpdateState } from "@/lib/update/interface";
+import type { UpdateState } from "@/modules/utils/interface";
 const directory = process.argv.at(-1);
 if (
   !directory ||

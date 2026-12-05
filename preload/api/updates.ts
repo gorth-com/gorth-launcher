@@ -1,5 +1,5 @@
 import { ipcRenderer } from "electron";
-import type { UpdateState } from "@/lib/update/interface";
+import type { UpdateState } from "@/modules/utils/interface";
 export const updateApi = {
   state: (): Promise<UpdateState> => ipcRenderer.invoke("update:state"),
   check: (): Promise<UpdateState> => ipcRenderer.invoke("update:check"),

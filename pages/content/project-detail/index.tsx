@@ -26,7 +26,8 @@ import type {
   ContentVersion,
 } from "@/lib/content/interface";
 
-import { formatDateTime, formatNumber } from "@/utils/formatter";
+import { formatNumber } from "@/modules/utils/formatter";
+import { formatDateTime } from "@/utils/formatter";
 import { ProjectWebview } from "../project-webview";
 
 export function ProjectDetail({

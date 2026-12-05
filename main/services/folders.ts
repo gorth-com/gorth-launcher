@@ -20,7 +20,7 @@ import {
   folderPreferencesFile,
   type LauncherFolderKey,
 } from "@/utils/launcher-folders";
-import type { FolderSnapshot } from "@/utils/folder-interface";
+import type { FolderSnapshot } from "@/modules/utils/interface";
 
 const reserved = new Set<LauncherFolderKey>([
   "mods",
