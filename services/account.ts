@@ -1,8 +1,8 @@
-import { callResponse } from "@gorth-com/primitive/utils/caller";
+import { transport } from "@gorth-com/primitive/utils/transport";
 import { desktopFetch } from "@/lib/http/transport";
 import type { UserProfileCache } from "@/modules/utils/interface";
 export async function getAccountProfile(origin: string, capability: string) {
- const response = await callResponse({
+ const response = await transport({
   method: "GET", timeout: 20_000, redirect: "error", url: "/user/profile",
   baseURL: origin, customFetchImpl: desktopFetch,
   headers: { "Authorization": `Bearer ${capability}` },

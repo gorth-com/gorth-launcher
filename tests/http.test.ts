@@ -1,10 +1,11 @@
 import { expect, it, vi, afterEach } from "vitest";
-import { callResponse, caller } from "@gorth-com/primitive/utils/caller";
+import { caller } from "@gorth-com/primitive/utils/caller";
+import { transport } from "@gorth-com/primitive/utils/transport";
 import { getAccountProfile } from "@/services/account";
 import { installDesktopFetch } from "@/lib/http/transport";
 afterEach(() => vi.unstubAllGlobals());
 it("preserves status and unread response bodies", async () => {
- const response = await callResponse({ url: "https://test.invalid", customFetchImpl: async () => new Response("blocked", {status: 403}) });
+ const response = await transport({ url: "https://test.invalid", customFetchImpl: async () => new Response("blocked", {status: 403}) });
  expect(response.status).toBe(403);
  expect(await response.text()).toBe("blocked");
 });

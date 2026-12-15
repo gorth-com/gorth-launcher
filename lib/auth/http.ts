@@ -1,4 +1,4 @@
-import { callResponse } from "@gorth-com/primitive/utils/caller";
+import { transport } from "@gorth-com/primitive/utils/transport";
 import { desktopFetch } from "@/lib/http/transport";
 
 export class AuthHttpError extends Error {
@@ -14,7 +14,7 @@ export async function requestJson(
   options: RequestInit = {},
   signal?: AbortSignal,
 ): Promise<Record<string, unknown>> {
-  const response = await callResponse({
+  const response = await transport({
     customFetchImpl: desktopFetch,
     url,
     method: options.method ?? "GET",

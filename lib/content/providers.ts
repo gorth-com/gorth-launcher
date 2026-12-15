@@ -4,7 +4,7 @@ import {
   curseforgePaths,
 } from "@/utils/constant";
 import { z } from "@gorth-com/structure/cores/zod";
-import { callResponse } from "@gorth-com/primitive/utils/caller";
+import { transport } from "@gorth-com/primitive/utils/transport";
 import { desktopFetch } from "@/lib/http/transport";
 import { projectWebsite } from "./website";
 import { curseforgeApiKey } from "@/utils/environment";
@@ -32,7 +32,7 @@ export async function providerJson<T>(
     throw new Error(
       "CurseForge cần CURSEFORGE_API_KEY trong môi trường main process. Xem .env.example và khởi động lại launcher.",
     );
-    const result = await callResponse({
+    const result = await transport({
       customFetchImpl: desktopFetch,
       method: body === undefined ? "GET" : "POST",
       body,

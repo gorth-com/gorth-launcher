@@ -4,8 +4,8 @@ import { querySchema } from "@/lib/content/schema";
 import { searchContent, contentVersions } from "@/lib/content/providers";
 const fetcher = vi.hoisted(() => vi.fn());
 
-vi.mock("@gorth-com/primitive/utils/caller", () => ({
-  callResponse: async (...args: unknown[]) => Response.json((await fetcher(...args)).data),
+vi.mock("@gorth-com/primitive/utils/transport", () => ({
+  transport: async (...args: unknown[]) => Response.json((await fetcher(...args)).data),
 }));
 vi.mock("@/utils/environment", () => ({ curseforgeApiKey: "test-key" }));
 beforeEach(() => vi.mocked(fetcher).mockReset());
